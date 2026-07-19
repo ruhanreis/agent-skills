@@ -12,21 +12,16 @@
 - [Extract semantic custom Hooks](#extract-semantic-custom-hooks)
 - [Test public behavior](#test-public-behavior)
 
-Each code block below represents an independent ESM module. Match the consuming project's specifier convention; use `./Component`, `./Component.js`, or an alias according to its TypeScript and bundler configuration.
+Each code block below represents an independent JavaScript or JSX ESM module without TypeScript annotations. Match the consuming project's specifier convention; use `./Component`, `./Component.js`, or an alias according to its module and bundler configuration.
 
 ## Use ESM module boundaries
 
-Use named imports and exports for reusable components and colocate type-only imports explicitly:
+Use named imports and exports for reusable components:
 
-```tsx
-import { useId, type ReactNode } from "react";
+```jsx
+import { useId } from "react";
 
-export type LabeledSectionProps = {
-  title: string;
-  children: ReactNode;
-};
-
-export const LabeledSection = ({ title, children }: LabeledSectionProps) => {
+export const LabeledSection = ({ title, children }) => {
   const titleId = useId();
 
   return (
@@ -44,16 +39,10 @@ Use a default export only when the framework or local convention gives it specif
 
 Do not copy a value that can be calculated from props or state into another state variable:
 
-```tsx
-import type { Product } from "../domain/product";
+```jsx
 import { ProductRow } from "./ProductRow";
 
-export type ProductListProps = {
-  products: Product[];
-  query: string;
-};
-
-export const ProductList = ({ products, query }: ProductListProps) => {
+export const ProductList = ({ products, query }) => {
   const visibleProducts = products.filter((product) =>
     product.name.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
   );
@@ -70,12 +59,12 @@ Add `useMemo` only if measurement shows that the calculation is expensive or sta
 
 Use an Effect when the component must stay synchronized with something React does not control:
 
-```tsx
+```jsx
 import { useEffect } from "react";
 
 import { createConnection } from "../data/chat-connection";
 
-export const useChatConnection = (roomId: string) => {
+export const useChatConnection = (roomId) => {
   useEffect(() => {
     const connection = createConnection(roomId);
     connection.connect();
@@ -93,17 +82,24 @@ If data must be fetched in an Effect because no framework data API exists, abort
 
 Use a reducer when several events update related fields under explicit rules:
 
-```tsx
-export type CheckoutState =
-  | { status: "editing"; error: null }
-  | { status: "submitting"; error: null }
-  | { status: "failed"; error: string }
-  | { status: "complete"; error: null };
+```js
+export const initialCheckoutState = {
+  status: "editing",
+  error: null,
+};
 
-export type CheckoutEvent =
-  | { type: "submitted" }
-  | { type: "failed"; message: string }
-  | { type: "succeeded" };
+export const checkoutReducer = (state, event) => {
+  switch (event.type) {
+    case "submitted":
+      return { status: "submitting", error: null };
+    case "failed":
+      return { status: "failed", error: event.message };
+    case "succeeded":
+      return { status: "complete", error: null };
+    default:
+      return state;
+  }
+};
 ```
 
 Prefer state shapes that make impossible combinations unrepresentable. Keep reducers pure; perform I/O in an event, framework action, or Effect boundary.
@@ -112,16 +108,10 @@ Prefer state shapes that make impossible combinations unrepresentable. Keep redu
 
 Instead of adding flags such as `isDialog`, `hasFooter`, and `compact`, expose the meaningful structure:
 
-```tsx
-import { useId, type ReactNode } from "react";
+```jsx
+import { useId } from "react";
 
-export type CardProps = {
-  title: string;
-  children: ReactNode;
-  actions?: ReactNode;
-};
-
-export const Card = ({ title, children, actions }: CardProps) => {
+export const Card = ({ title, children, actions }) => {
   const titleId = useId();
 
   return (
@@ -146,15 +136,10 @@ Associate every input with a label, connect help and error text when needed, and
 
 Use a domain ID that survives reordering:
 
-```tsx
-import type { Task } from "../domain/task";
+```jsx
 import { TaskRow } from "./TaskRow";
 
-export type TaskListProps = {
-  tasks: Task[];
-};
-
-export const TaskList = ({ tasks }: TaskListProps) => (
+export const TaskList = ({ tasks }) => (
   <ul>
     {tasks.map((task) => (
       <li key={task.id}>

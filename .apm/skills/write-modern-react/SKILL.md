@@ -18,7 +18,8 @@ Build correct, accessible, and maintainable React interfaces while respecting th
    - Preserve public props, URLs, server/client boundaries, and observable behavior during refactors unless a contract change is requested.
 3. Design components around responsibilities.
    - Prefer function components and composition with explicit, focused props.
-   - Write new React modules and examples with ESM `import` and `export`; use `import type` for type-only dependencies when TypeScript configuration supports it.
+   - Write new React modules with ESM `import` and `export`.
+   - Keep bundled examples in JavaScript and JSX without TypeScript annotations. In an actual TypeScript project, add types according to its local conventions.
    - Match the project's relative extension, alias, and export conventions. Do not mix `require` or `module.exports` into an ESM module or rewrite specifiers blindly.
    - Keep rendering pure: never mutate props, state, context, module state, or external systems during render.
    - Split a component when parts change for different reasons, need isolated state, or form a reusable semantic unit; do not split only to reduce line count.
