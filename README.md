@@ -11,11 +11,12 @@ Pacote APM com skills compartilhadas para os fluxos de desenvolvimento do time.
 | `write-quality-javascript` | Criar, revisar e refatorar JavaScript claro, seguro e testável. |
 | `write-quality-tests` | Criar e revisar testes orientados a comportamento com Arrange, Act e Assert. |
 | `write-bem-css` | Criar, revisar e refatorar CSS modular seguindo a convenção BEM. |
+| `write-modern-react` | Criar, revisar e refatorar interfaces React modernas, acessíveis e sustentáveis. |
 
 As quatro skills originais foram importadas de
 [`ruhanreis/stream-processing`](https://github.com/ruhanreis/stream-processing/tree/main/.agents/skills),
 no commit `6a6638804d938272905c52c0fc82c23defb4765b`.
-A skill `write-bem-css` foi desenvolvida diretamente neste repositório.
+As skills `write-bem-css` e `write-modern-react` foram desenvolvidas diretamente neste repositório.
 
 ## Instalação
 
@@ -28,13 +29,13 @@ apm install ruhanreis/agent-skills
 Depois que uma release for publicada, prefira fixar a tag:
 
 ```bash
-apm install ruhanreis/agent-skills#v0.2.0
+apm install ruhanreis/agent-skills#v0.3.0
 ```
 
 Para instalar somente uma skill:
 
 ```bash
-apm install ruhanreis/agent-skills#v0.2.0 --skill write-quality-javascript
+apm install ruhanreis/agent-skills#v0.3.0 --skill write-quality-javascript
 ```
 
 O APM registra a dependência em `apm.yml`, fixa a resolução em `apm.lock.yaml` e disponibiliza as skills no local reconhecido pelo agente configurado no projeto consumidor.
