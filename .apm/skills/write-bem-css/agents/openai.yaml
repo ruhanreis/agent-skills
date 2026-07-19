@@ -1,0 +1,4 @@
+interface:
+  display_name: "CSS com BEM"
+  short_description: "Escreva CSS modular com a convenção BEM"
+  default_prompt: "Use $write-bem-css para criar ou revisar este CSS seguindo a convenção BEM."
