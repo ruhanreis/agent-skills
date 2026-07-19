@@ -11,6 +11,8 @@ Build correct, accessible, and maintainable React interfaces while respecting th
 
 1. Inspect the React environment.
    - Read repository instructions, `package.json`, lockfile, TypeScript, module resolution, lint, test, build, routing, and styling configuration.
+   - Inspect sibling components, Hooks, routes, tests, and directories to infer the project's file and directory naming convention.
+   - If no naming convention can be inferred, ask the user which convention to use before creating or renaming files.
    - Determine the installed React version, framework, rendering model, React Compiler status, and nearby conventions before selecting APIs.
    - Do not upgrade React, add a state library, enable the compiler, or change framework configuration unless the task requires it.
 2. Define the behavioral boundary.
@@ -19,7 +21,7 @@ Build correct, accessible, and maintainable React interfaces while respecting th
 3. Design components around responsibilities.
    - Prefer function components and composition with explicit, focused props.
    - Write new React modules with ESM `import` and `export`.
-   - Keep bundled examples in JavaScript and JSX without TypeScript annotations. In an actual TypeScript project, add types according to its local conventions.
+   - Keep bundled examples in JavaScript and JSX without TypeScript annotations or semicolons. In an actual project, follow its type and semicolon conventions.
    - Match the project's relative extension, alias, and export conventions. Do not mix `require` or `module.exports` into an ESM module or rewrite specifiers blindly.
    - Keep rendering pure: never mutate props, state, context, module state, or external systems during render.
    - Split a component when parts change for different reasons, need isolated state, or form a reusable semantic unit; do not split only to reduce line count.

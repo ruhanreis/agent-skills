@@ -12,25 +12,25 @@
 - [Extract semantic custom Hooks](#extract-semantic-custom-hooks)
 - [Test public behavior](#test-public-behavior)
 
-Each code block below represents an independent JavaScript or JSX ESM module without TypeScript annotations. Match the consuming project's specifier convention; use `./Component`, `./Component.js`, or an alias according to its module and bundler configuration.
+Each code block below represents an independent JavaScript or JSX ESM module without TypeScript annotations or semicolons. Treat filenames and specifiers as placeholders: match the consuming project's observed naming, extension, alias, and resolver conventions. If the project has no observable file naming convention, ask the user before choosing one.
 
 ## Use ESM module boundaries
 
 Use named imports and exports for reusable components:
 
 ```jsx
-import { useId } from "react";
+import { useId } from "react"
 
 export const LabeledSection = ({ title, children }) => {
-  const titleId = useId();
+  const titleId = useId()
 
   return (
     <section aria-labelledby={titleId}>
       <h2 id={titleId}>{title}</h2>
       {children}
     </section>
-  );
-};
+  )
+}
 ```
 
 Use a default export only when the framework or local convention gives it specific meaning, such as a route module. Do not create barrel files automatically; add one only when it defines an intentional public API without introducing cycles or hiding ownership.
@@ -40,17 +40,17 @@ Use a default export only when the framework or local convention gives it specif
 Do not copy a value that can be calculated from props or state into another state variable:
 
 ```jsx
-import { ProductRow } from "./ProductRow";
+import { ProductRow } from "./ProductRow"
 
 export const ProductList = ({ products, query }) => {
   const visibleProducts = products.filter((product) =>
     product.name.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
-  );
+  )
 
   return visibleProducts.map((product) => (
     <ProductRow key={product.id} product={product} />
-  ));
-};
+  ))
+}
 ```
 
 Add `useMemo` only if measurement shows that the calculation is expensive or stable identity is required by an optimized consumer.
@@ -60,18 +60,18 @@ Add `useMemo` only if measurement shows that the calculation is expensive or sta
 Use an Effect when the component must stay synchronized with something React does not control:
 
 ```jsx
-import { useEffect } from "react";
+import { useEffect } from "react"
 
-import { createConnection } from "../data/chat-connection";
+import { createConnection } from "../data/chat-connection"
 
 export const useChatConnection = (roomId) => {
   useEffect(() => {
-    const connection = createConnection(roomId);
-    connection.connect();
+    const connection = createConnection(roomId)
+    connection.connect()
 
-    return () => connection.disconnect();
-  }, [roomId]);
-};
+    return () => connection.disconnect()
+  }, [roomId])
+}
 ```
 
 Do not suppress the exhaustive-dependencies rule. Restructure the Effect, move event-specific work to an event handler, or stabilize the true external boundary.
@@ -86,20 +86,20 @@ Use a reducer when several events update related fields under explicit rules:
 export const initialCheckoutState = {
   status: "editing",
   error: null,
-};
+}
 
 export const checkoutReducer = (state, event) => {
   switch (event.type) {
     case "submitted":
-      return { status: "submitting", error: null };
+      return { status: "submitting", error: null }
     case "failed":
-      return { status: "failed", error: event.message };
+      return { status: "failed", error: event.message }
     case "succeeded":
-      return { status: "complete", error: null };
+      return { status: "complete", error: null }
     default:
-      return state;
+      return state
   }
-};
+}
 ```
 
 Prefer state shapes that make impossible combinations unrepresentable. Keep reducers pure; perform I/O in an event, framework action, or Effect boundary.
@@ -109,10 +109,10 @@ Prefer state shapes that make impossible combinations unrepresentable. Keep redu
 Instead of adding flags such as `isDialog`, `hasFooter`, and `compact`, expose the meaningful structure:
 
 ```jsx
-import { useId } from "react";
+import { useId } from "react"
 
 export const Card = ({ title, children, actions }) => {
-  const titleId = useId();
+  const titleId = useId()
 
   return (
     <section aria-labelledby={titleId}>
@@ -120,8 +120,8 @@ export const Card = ({ title, children, actions }) => {
       {children}
       {actions && <div>{actions}</div>}
     </section>
-  );
-};
+  )
+}
 ```
 
 Use `useId` rather than content-derived IDs when multiple instances or arbitrary text can cause collisions.
@@ -137,7 +137,7 @@ Associate every input with a label, connect help and error text when needed, and
 Use a domain ID that survives reordering:
 
 ```jsx
-import { TaskRow } from "./TaskRow";
+import { TaskRow } from "./TaskRow"
 
 export const TaskList = ({ tasks }) => (
   <ul>
@@ -147,7 +147,7 @@ export const TaskList = ({ tasks }) => (
       </li>
     ))}
   </ul>
-);
+)
 ```
 
 Use a deliberate `key` change to reset a component subtree when its domain identity changes. Do not generate keys during render.
