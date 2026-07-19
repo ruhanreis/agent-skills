@@ -1,0 +1,4 @@
+interface:
+  display_name: "React moderno"
+  short_description: "Crie interfaces React modernas e sustentáveis"
+  default_prompt: "Use $write-modern-react para criar ou revisar esta interface React com padrões modernos."

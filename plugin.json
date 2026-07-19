@@ -1,6 +1,6 @@
 {
   "name": "agent-skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Skills compartilhadas para os fluxos de desenvolvimento do time",
   "author": {
     "name": "Ruhan"
@@ -16,6 +16,8 @@
     "testing",
     "frontend",
     "css",
-    "bem"
+    "bem",
+    "react",
+    "typescript"
   ]
 }
