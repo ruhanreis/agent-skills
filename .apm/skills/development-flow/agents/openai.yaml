@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fluxo de desenvolvimento"
+  short_description: "Valide, publique e entregue mudanças com segurança"
+  default_prompt: "Use $development-flow para implementar e entregar esta mudança no repositório."

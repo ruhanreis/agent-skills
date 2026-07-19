@@ -1,0 +1,23 @@
+name: agent-skills
+version: 0.1.0
+description: Skills compartilhadas para os fluxos de desenvolvimento do time
+author:
+  name: Ruhan
+license: MIT
+homepage: https://github.com/ruhanreis/agent-skills
+repository: https://github.com/ruhanreis/agent-skills.git
+keywords:
+  - agent-skills
+  - development
+  - javascript
+  - security
+  - testing
+targets:
+  - agent-skills
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+devDependencies:
+  apm: []
+scripts: {}
