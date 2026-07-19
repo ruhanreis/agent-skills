@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Quality Tests"
+  short_description: "Write clear and reliable tests with AAA"
+  default_prompt: "Use $write-quality-tests to write clear tests with Arrange, Act, Assert."

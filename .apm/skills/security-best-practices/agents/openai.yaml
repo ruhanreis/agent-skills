@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security Best Practices"
+  short_description: "Secure-by-default guidance for Node.js code"
+  default_prompt: "Use $security-best-practices to write or review this Node.js code with secure defaults."

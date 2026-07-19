@@ -1,0 +1,4 @@
+interface:
+  display_name: "Boas práticas de JavaScript"
+  short_description: "Escreva JavaScript claro, seguro e testável"
+  default_prompt: "Use $write-quality-javascript para revisar este código JavaScript e propor melhorias objetivas."
