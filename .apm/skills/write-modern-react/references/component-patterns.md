@@ -2,6 +2,7 @@
 
 ## Contents
 
+- [Use ESM module boundaries](#use-esm-module-boundaries)
 - [Derive values during render](#derive-values-during-render)
 - [Synchronize external systems with Effects](#synchronize-external-systems-with-effects)
 - [Model related transitions with a reducer](#model-related-transitions-with-a-reducer)
@@ -11,17 +12,48 @@
 - [Extract semantic custom Hooks](#extract-semantic-custom-hooks)
 - [Test public behavior](#test-public-behavior)
 
+Each code block below represents an independent ESM module. Match the consuming project's specifier convention; use `./Component`, `./Component.js`, or an alias according to its TypeScript and bundler configuration.
+
+## Use ESM module boundaries
+
+Use named imports and exports for reusable components and colocate type-only imports explicitly:
+
+```tsx
+import { useId, type ReactNode } from "react";
+
+export type LabeledSectionProps = {
+  title: string;
+  children: ReactNode;
+};
+
+export const LabeledSection = ({ title, children }: LabeledSectionProps) => {
+  const titleId = useId();
+
+  return (
+    <section aria-labelledby={titleId}>
+      <h2 id={titleId}>{title}</h2>
+      {children}
+    </section>
+  );
+};
+```
+
+Use a default export only when the framework or local convention gives it specific meaning, such as a route module. Do not create barrel files automatically; add one only when it defines an intentional public API without introducing cycles or hiding ownership.
+
 ## Derive values during render
 
 Do not copy a value that can be calculated from props or state into another state variable:
 
 ```tsx
-type ProductListProps = {
+import type { Product } from "../domain/product";
+import { ProductRow } from "./ProductRow";
+
+export type ProductListProps = {
   products: Product[];
   query: string;
 };
 
-const ProductList = ({ products, query }: ProductListProps) => {
+export const ProductList = ({ products, query }: ProductListProps) => {
   const visibleProducts = products.filter((product) =>
     product.name.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
   );
@@ -39,7 +71,11 @@ Add `useMemo` only if measurement shows that the calculation is expensive or sta
 Use an Effect when the component must stay synchronized with something React does not control:
 
 ```tsx
-const useChatConnection = (roomId: string) => {
+import { useEffect } from "react";
+
+import { createConnection } from "../data/chat-connection";
+
+export const useChatConnection = (roomId: string) => {
   useEffect(() => {
     const connection = createConnection(roomId);
     connection.connect();
@@ -58,13 +94,13 @@ If data must be fetched in an Effect because no framework data API exists, abort
 Use a reducer when several events update related fields under explicit rules:
 
 ```tsx
-type CheckoutState =
+export type CheckoutState =
   | { status: "editing"; error: null }
   | { status: "submitting"; error: null }
   | { status: "failed"; error: string }
   | { status: "complete"; error: null };
 
-type CheckoutEvent =
+export type CheckoutEvent =
   | { type: "submitted" }
   | { type: "failed"; message: string }
   | { type: "succeeded" };
@@ -77,13 +113,15 @@ Prefer state shapes that make impossible combinations unrepresentable. Keep redu
 Instead of adding flags such as `isDialog`, `hasFooter`, and `compact`, expose the meaningful structure:
 
 ```tsx
-type CardProps = {
+import { useId, type ReactNode } from "react";
+
+export type CardProps = {
   title: string;
   children: ReactNode;
   actions?: ReactNode;
 };
 
-const Card = ({ title, children, actions }: CardProps) => {
+export const Card = ({ title, children, actions }: CardProps) => {
   const titleId = useId();
 
   return (
@@ -109,9 +147,22 @@ Associate every input with a label, connect help and error text when needed, and
 Use a domain ID that survives reordering:
 
 ```tsx
-{tasks.map((task) => (
-  <TaskRow key={task.id} task={task} />
-))}
+import type { Task } from "../domain/task";
+import { TaskRow } from "./TaskRow";
+
+export type TaskListProps = {
+  tasks: Task[];
+};
+
+export const TaskList = ({ tasks }: TaskListProps) => (
+  <ul>
+    {tasks.map((task) => (
+      <li key={task.id}>
+        <TaskRow task={task} />
+      </li>
+    ))}
+  </ul>
+);
 ```
 
 Use a deliberate `key` change to reset a component subtree when its domain identity changes. Do not generate keys during render.

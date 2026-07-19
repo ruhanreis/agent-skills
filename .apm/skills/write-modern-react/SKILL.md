@@ -1,6 +1,6 @@
 ---
 name: write-modern-react
-description: Write, review, refactor, and debug modern React applications and components with maintainable component boundaries, Hooks, state, effects, forms, accessibility, performance, and framework-aware rendering. Use when creating or changing React JSX or TSX files, custom Hooks, component APIs, client or server component boundaries, React 19 Actions, state management, data loading, rendering performance, or React coding standards.
+description: Write, review, refactor, and debug modern React applications and components with ESM modules, maintainable component boundaries, Hooks, state, effects, forms, accessibility, performance, and framework-aware rendering. Use when creating or changing React JSX or TSX files, custom Hooks, component APIs, client or server component boundaries, React 19 Actions, state management, data loading, rendering performance, ES module organization, or React coding standards.
 ---
 
 # Write Modern React
@@ -10,7 +10,7 @@ Build correct, accessible, and maintainable React interfaces while respecting th
 ## Follow the workflow
 
 1. Inspect the React environment.
-   - Read repository instructions, `package.json`, lockfile, TypeScript, lint, test, build, routing, and styling configuration.
+   - Read repository instructions, `package.json`, lockfile, TypeScript, module resolution, lint, test, build, routing, and styling configuration.
    - Determine the installed React version, framework, rendering model, React Compiler status, and nearby conventions before selecting APIs.
    - Do not upgrade React, add a state library, enable the compiler, or change framework configuration unless the task requires it.
 2. Define the behavioral boundary.
@@ -18,6 +18,8 @@ Build correct, accessible, and maintainable React interfaces while respecting th
    - Preserve public props, URLs, server/client boundaries, and observable behavior during refactors unless a contract change is requested.
 3. Design components around responsibilities.
    - Prefer function components and composition with explicit, focused props.
+   - Write new React modules and examples with ESM `import` and `export`; use `import type` for type-only dependencies when TypeScript configuration supports it.
+   - Match the project's relative extension, alias, and export conventions. Do not mix `require` or `module.exports` into an ESM module or rewrite specifiers blindly.
    - Keep rendering pure: never mutate props, state, context, module state, or external systems during render.
    - Split a component when parts change for different reasons, need isolated state, or form a reusable semantic unit; do not split only to reduce line count.
    - Prefer `children` and focused slots over growing collections of boolean mode props.
@@ -55,7 +57,7 @@ Build correct, accessible, and maintainable React interfaces while respecting th
 
 ## Consult the references
 
-- Read [references/component-patterns.md](references/component-patterns.md) when implementing or refactoring component APIs, state, Effects, lists, forms, or custom Hooks.
+- Read [references/component-patterns.md](references/component-patterns.md) when implementing or refactoring ESM module boundaries, component APIs, state, Effects, lists, forms, or custom Hooks.
 - Read [references/react-19-and-frameworks.md](references/react-19-and-frameworks.md) before using Actions, `useActionState`, `useOptimistic`, `ref` as a prop, `useEffectEvent`, React Compiler, Server Components, or Server Functions.
 
 ## Review in priority order
