@@ -1,0 +1,16 @@
+{
+  "name": "javascript-quality",
+  "version": "0.4.0",
+  "description": "Qualidade de código JavaScript e testes automatizados orientados a comportamento",
+  "author": {
+    "name": "Ruhan"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/ruhanreis/agent-skills",
+  "repository": "https://github.com/ruhanreis/agent-skills.git",
+  "keywords": [
+    "javascript",
+    "testing",
+    "quality"
+  ]
+}

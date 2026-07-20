@@ -1,0 +1,71 @@
+{
+  "name": "agent-skills",
+  "owner": {
+    "name": "Ruhan",
+    "url": "https://github.com/ruhanreis"
+  },
+  "plugins": [
+    {
+      "name": "development-workflow",
+      "description": "Fluxo de desenvolvimento com gates de branch, validação, commit e push",
+      "version": "0.4.0",
+      "tags": [
+        "workflow",
+        "git",
+        "quality"
+      ],
+      "category": "Development",
+      "source": "./plugins/development-workflow"
+    },
+    {
+      "name": "javascript-quality",
+      "description": "Qualidade de código JavaScript e testes automatizados orientados a comportamento",
+      "version": "0.4.0",
+      "tags": [
+        "javascript",
+        "testing",
+        "quality"
+      ],
+      "category": "Development",
+      "source": "./plugins/javascript-quality"
+    },
+    {
+      "name": "node-security",
+      "description": "Práticas seguras para JavaScript e TypeScript executados em Node.js",
+      "version": "0.4.0",
+      "tags": [
+        "security",
+        "nodejs",
+        "typescript"
+      ],
+      "category": "Security",
+      "source": "./plugins/node-security"
+    },
+    {
+      "name": "react-frontend",
+      "description": "Desenvolvimento frontend com React moderno, JavaScript de qualidade, testes e CSS BEM",
+      "version": "0.4.0",
+      "tags": [
+        "react",
+        "frontend",
+        "css",
+        "testing"
+      ],
+      "category": "Development",
+      "source": "./plugins/react-frontend"
+    },
+    {
+      "name": "all-skills",
+      "description": "Coleção completa de skills compartilhadas para desenvolvimento",
+      "version": "0.4.0",
+      "tags": [
+        "development",
+        "security",
+        "frontend",
+        "testing"
+      ],
+      "category": "Development",
+      "source": "./plugins/all-skills"
+    }
+  ]
+}

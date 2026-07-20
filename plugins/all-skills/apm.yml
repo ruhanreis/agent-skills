@@ -1,0 +1,31 @@
+name: all-skills
+version: 0.4.0
+description: Coleção completa de skills compartilhadas para desenvolvimento
+author:
+  name: Ruhan
+license: MIT
+homepage: https://github.com/ruhanreis/agent-skills
+repository: https://github.com/ruhanreis/agent-skills.git
+keywords:
+  - development
+  - javascript
+  - security
+  - testing
+  - frontend
+  - react
+  - css
+targets:
+  - agent-skills
+dependencies:
+  apm:
+    - path: ../../.apm/skills/development-flow
+    - path: ../../.apm/skills/security-best-practices
+    - path: ../../.apm/skills/write-quality-javascript
+    - path: ../../.apm/skills/write-quality-tests
+    - path: ../../.apm/skills/write-modern-react
+    - path: ../../.apm/skills/write-bem-css
+  mcp: []
+includes: auto
+devDependencies:
+  apm: []
+scripts: {}

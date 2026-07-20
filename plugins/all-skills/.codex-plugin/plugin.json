@@ -1,0 +1,26 @@
+{
+  "name": "all-skills",
+  "version": "0.4.0",
+  "description": "Coleção completa de skills compartilhadas para desenvolvimento",
+  "author": {
+    "name": "Ruhan",
+    "url": "https://github.com/ruhanreis"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/ruhanreis/agent-skills",
+  "repository": "https://github.com/ruhanreis/agent-skills.git",
+  "keywords": ["development", "javascript", "security", "testing", "frontend", "react", "css"],
+  "interface": {
+    "displayName": "All Development Skills",
+    "shortDescription": "Catálogo completo de skills de desenvolvimento",
+    "longDescription": "Reúne workflow, segurança para Node.js, qualidade JavaScript, testes, React moderno e CSS BEM em um único pacote.",
+    "developerName": "Ruhan",
+    "category": "Development",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/ruhanreis/agent-skills",
+    "defaultPrompt": [
+      "Implemente esta mudança usando todas as práticas do catálogo.",
+      "Revise este projeto aplicando as skills de desenvolvimento."
+    ]
+  }
+}

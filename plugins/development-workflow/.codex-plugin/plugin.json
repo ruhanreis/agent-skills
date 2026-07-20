@@ -1,0 +1,25 @@
+{
+  "name": "development-workflow",
+  "version": "0.4.0",
+  "description": "Fluxo de desenvolvimento com gates de branch, validação, commit e push",
+  "author": {
+    "name": "Ruhan",
+    "url": "https://github.com/ruhanreis"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/ruhanreis/agent-skills",
+  "repository": "https://github.com/ruhanreis/agent-skills.git",
+  "keywords": ["workflow", "git", "quality"],
+  "interface": {
+    "displayName": "Development Workflow",
+    "shortDescription": "Gates seguros para entregar mudanças em repositórios",
+    "longDescription": "Aplica o fluxo de branch, validações, auditoria, commit e push exigido pelo projeto.",
+    "developerName": "Ruhan",
+    "category": "Development",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/ruhanreis/agent-skills",
+    "defaultPrompt": [
+      "Implemente esta mudança seguindo todos os gates do repositório."
+    ]
+  }
+}

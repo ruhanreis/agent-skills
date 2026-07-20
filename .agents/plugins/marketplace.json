@@ -1,0 +1,68 @@
+{
+  "name": "agent-skills",
+  "interface": {
+    "displayName": "agent-skills"
+  },
+  "plugins": [
+    {
+      "name": "development-workflow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/development-workflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "javascript-quality",
+      "source": {
+        "source": "local",
+        "path": "./plugins/javascript-quality"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "node-security",
+      "source": {
+        "source": "local",
+        "path": "./plugins/node-security"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Security"
+    },
+    {
+      "name": "react-frontend",
+      "source": {
+        "source": "local",
+        "path": "./plugins/react-frontend"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "all-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/all-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    }
+  ]
+}

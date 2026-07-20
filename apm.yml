@@ -1,6 +1,6 @@
 name: agent-skills
-version: 0.3.0
-description: Skills compartilhadas para os fluxos de desenvolvimento do time
+version: 0.4.0
+description: Marketplace de skills compartilhadas para os fluxos de desenvolvimento do time
 author:
   name: Ruhan
 license: MIT
@@ -26,3 +26,53 @@ includes: auto
 devDependencies:
   apm: []
 scripts: {}
+marketplace:
+  owner:
+    name: Ruhan
+    url: https://github.com/ruhanreis
+  outputs:
+    claude: {}
+    codex: {}
+  packages:
+    - name: development-workflow
+      description: Fluxo de desenvolvimento com gates de branch, validação, commit e push
+      source: ./plugins/development-workflow
+      category: Development
+      tags:
+        - workflow
+        - git
+        - quality
+    - name: javascript-quality
+      description: Qualidade de código JavaScript e testes automatizados orientados a comportamento
+      source: ./plugins/javascript-quality
+      category: Development
+      tags:
+        - javascript
+        - testing
+        - quality
+    - name: node-security
+      description: Práticas seguras para JavaScript e TypeScript executados em Node.js
+      source: ./plugins/node-security
+      category: Security
+      tags:
+        - security
+        - nodejs
+        - typescript
+    - name: react-frontend
+      description: Desenvolvimento frontend com React moderno, JavaScript de qualidade, testes e CSS BEM
+      source: ./plugins/react-frontend
+      category: Development
+      tags:
+        - react
+        - frontend
+        - css
+        - testing
+    - name: all-skills
+      description: Coleção completa de skills compartilhadas para desenvolvimento
+      source: ./plugins/all-skills
+      category: Development
+      tags:
+        - development
+        - security
+        - frontend
+        - testing

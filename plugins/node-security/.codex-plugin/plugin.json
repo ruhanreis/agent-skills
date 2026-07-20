@@ -1,0 +1,26 @@
+{
+  "name": "node-security",
+  "version": "0.4.0",
+  "description": "Práticas seguras para JavaScript e TypeScript executados em Node.js",
+  "author": {
+    "name": "Ruhan",
+    "url": "https://github.com/ruhanreis"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/ruhanreis/agent-skills",
+  "repository": "https://github.com/ruhanreis/agent-skills.git",
+  "keywords": ["security", "nodejs", "typescript"],
+  "interface": {
+    "displayName": "Node Security",
+    "shortDescription": "Práticas seguras para Node.js e TypeScript",
+    "longDescription": "Orienta implementações, revisões e correções de segurança em aplicações Node.js escritas em JavaScript ou TypeScript.",
+    "developerName": "Ruhan",
+    "category": "Security",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/ruhanreis/agent-skills",
+    "defaultPrompt": [
+      "Faça uma revisão de segurança deste código Node.js.",
+      "Corrija esta vulnerabilidade usando padrões seguros."
+    ]
+  }
+}

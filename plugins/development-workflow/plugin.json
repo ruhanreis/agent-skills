@@ -1,0 +1,16 @@
+{
+  "name": "development-workflow",
+  "version": "0.4.0",
+  "description": "Fluxo de desenvolvimento com gates de branch, validação, commit e push",
+  "author": {
+    "name": "Ruhan"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/ruhanreis/agent-skills",
+  "repository": "https://github.com/ruhanreis/agent-skills.git",
+  "keywords": [
+    "workflow",
+    "git",
+    "quality"
+  ]
+}

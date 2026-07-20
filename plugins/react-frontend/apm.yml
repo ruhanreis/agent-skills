@@ -1,0 +1,28 @@
+name: react-frontend
+version: 0.4.0
+description: Desenvolvimento frontend com React moderno, JavaScript de qualidade, testes e CSS BEM
+author:
+  name: Ruhan
+license: MIT
+homepage: https://github.com/ruhanreis/agent-skills
+repository: https://github.com/ruhanreis/agent-skills.git
+keywords:
+  - react
+  - frontend
+  - javascript
+  - testing
+  - css
+  - bem
+targets:
+  - agent-skills
+dependencies:
+  apm:
+    - path: ../../.apm/skills/write-quality-javascript
+    - path: ../../.apm/skills/write-quality-tests
+    - path: ../../.apm/skills/write-modern-react
+    - path: ../../.apm/skills/write-bem-css
+  mcp: []
+includes: auto
+devDependencies:
+  apm: []
+scripts: {}

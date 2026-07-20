@@ -1,7 +1,7 @@
 {
   "name": "agent-skills",
-  "version": "0.3.0",
-  "description": "Skills compartilhadas para os fluxos de desenvolvimento do time",
+  "version": "0.4.0",
+  "description": "Marketplace de skills compartilhadas para os fluxos de desenvolvimento do time",
   "author": {
     "name": "Ruhan"
   },

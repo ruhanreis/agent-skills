@@ -1,0 +1,26 @@
+{
+  "name": "javascript-quality",
+  "version": "0.4.0",
+  "description": "Qualidade de código JavaScript e testes automatizados orientados a comportamento",
+  "author": {
+    "name": "Ruhan",
+    "url": "https://github.com/ruhanreis"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/ruhanreis/agent-skills",
+  "repository": "https://github.com/ruhanreis/agent-skills.git",
+  "keywords": ["javascript", "testing", "quality"],
+  "interface": {
+    "displayName": "JavaScript Quality",
+    "shortDescription": "JavaScript sustentável e testes confiáveis",
+    "longDescription": "Ajuda a criar, revisar e refatorar JavaScript claro e testável, acompanhado de testes orientados a comportamento.",
+    "developerName": "Ruhan",
+    "category": "Development",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/ruhanreis/agent-skills",
+    "defaultPrompt": [
+      "Revise este JavaScript e melhore o código e os testes.",
+      "Implemente esta funcionalidade com testes confiáveis."
+    ]
+  }
+}
