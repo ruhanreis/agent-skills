@@ -1,25 +1,12 @@
 # OpenSpec Change Artifacts
 
-Structure, templates, and delta rules for the files under `openspec/changes/<change-id>/`.
+Content rules and templates for the artifacts the flow authors under `openspec/changes/<change-id>/`. The CLI scaffolds the directories; run `openspec instructions` and `openspec templates` for the layout the installed schema expects.
 
-## Directory layout
+## Choosing a capability
 
-```
-openspec/
-├── specs/                        # Current truth, updated only by archival
-│   └── <capability>/spec.md
-├── changes/
-│   └── <change-id>/
-│       ├── proposal.md           # Why and what
-│       ├── tasks.md              # Ordered implementation checklist
-│       ├── design.md             # Optional technical approach
-│       └── specs/
-│           └── <capability>/spec.md   # Deltas only
-└── archive/
-    └── YYYY-MM-DD-<change-id>/
-```
+A capability is a coherent unit of behavior named in kebab-case, such as `user-auth`, `payment-retry`, or `export-pipeline`. Reuse the name already present in `openspec/specs/` whenever the behavior belongs to an existing capability, and add one to the change's `specs/` only when the change actually touches it.
 
-A capability is a coherent unit of behavior named in kebab-case, such as `user-auth`, `payment-retry`, or `export-pipeline`. Add a capability directory to the change's `specs/` only when the change actually touches that capability.
+Keep the two spec paths distinct: `openspec/changes/<change-id>/specs/<capability>/spec.md` holds deltas the change proposes, and `openspec/specs/<capability>/spec.md` holds current truth that only archival may rewrite.
 
 ## proposal.md
 
