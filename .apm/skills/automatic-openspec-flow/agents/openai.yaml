@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fluxo OpenSpec automático"
+  short_description: "Conduza o ciclo OpenSpec do início ao arquivamento"
+  default_prompt: "Use $automatic-openspec-flow para conduzir esta mudança pelo fluxo OpenSpec até o arquivamento."
