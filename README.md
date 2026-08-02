@@ -104,6 +104,9 @@ pacote agregador, que não é distribuído.
 
 As fontes ficam em `.apm/skills/<nome-da-skill>/`. Cada skill contém um `SKILL.md` e um `apm.yml`, e pode incluir `agents/`, `references/`, `scripts/` ou `assets/` quando necessários.
 
+O fluxo de contribuição — branch, versionamento, changelog, validação e release
+— está em [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 Antes de publicar uma alteração:
 
 ```bash
