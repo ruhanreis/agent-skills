@@ -17,7 +17,9 @@ um pacote independente, com versão e ciclo de release próprios.
 
 Cada skill possui versão SemVer própria, declarada no `apm.yml` do seu diretório
 e incrementada quando o comportamento, as instruções ou os recursos daquela
-skill mudam. Cada release recebe a tag `<skill>-v<versão>`.
+skill mudam. Cada release recebe a tag `<skill>-v<versão>` e uma entrada no
+[`CHANGELOG.md`](CHANGELOG.md), que reúne o histórico das sete skills em uma
+seção por skill.
 
 Este repositório não distribui um pacote agregador. Não existe `apm.yml` nem
 `plugin.json` na raiz, e nenhuma versão descreve o conjunto. Instalar o
@@ -111,9 +113,11 @@ node scripts/check-skill-versions.mjs
 ```
 
 `node scripts/validate-skills.mjs` confere os manifestos, o frontmatter, a
-validade SemVer das versões, os caminhos referenciados pelas skills e a ausência
-de manifestos agregadores na raiz. Ele lista todos os problemas em uma única
-execução e sai com código diferente de zero em qualquer falha.
+validade SemVer das versões, os caminhos referenciados pelas skills, o acordo
+entre a entrada mais recente de cada skill no `CHANGELOG.md` e a versão do seu
+`apm.yml`, e a ausência de manifestos agregadores na raiz. Ele lista todos os
+problemas em uma única execução e sai com código diferente de zero em qualquer
+falha.
 
 `node scripts/check-skill-versions.mjs` compara cada skill com a sua tag mais
 recente e falha quando há arquivo alterado sem incremento do `version` no
@@ -128,7 +132,9 @@ Para publicar uma nova versão de uma skill:
 
 1. Alterar a skill e classificar a mudança como `major`, `minor` ou `patch`.
 2. Atualizar o `version` no `apm.yml` daquela skill.
-3. Rodar `node scripts/validate-skills.mjs`.
-4. Instalar o diretório da skill em um projeto consumidor temporário e conferir
+3. Registrar a mudança no `CHANGELOG.md`, como uma entrada
+   `### [<versão>] - <AAAA-MM-DD>` no topo da seção `## <skill>`.
+4. Rodar `node scripts/validate-skills.mjs`.
+5. Instalar o diretório da skill em um projeto consumidor temporário e conferir
    os arquivos implantados e a versão registrada no lockfile.
-5. Fazer commit, integrar e criar a tag `<skill>-v<versão>`.
+6. Fazer commit, integrar e criar a tag `<skill>-v<versão>`.
