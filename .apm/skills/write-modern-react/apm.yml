@@ -1,0 +1,19 @@
+name: write-modern-react
+version: 1.0.0
+description: >-
+  Write, review, refactor, and debug modern React applications and components
+  with ESM modules, maintainable component boundaries, Hooks, state, effects,
+  forms, accessibility, performance, and framework-aware rendering. Use when
+  creating or changing React JSX or TSX files, custom Hooks, component APIs,
+  client or server component boundaries, React 19 Actions, state management,
+  data loading, rendering performance, ES module organization, or React coding
+  standards.
+author:
+  name: Ruhan
+license: MIT
+targets:
+  - agent-skills
+dependencies:
+  apm: []
+  mcp: []
+includes: auto

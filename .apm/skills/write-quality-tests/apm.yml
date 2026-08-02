@@ -1,0 +1,17 @@
+name: write-quality-tests
+version: 1.0.0
+description: >-
+  Write, review, and refactor clear, reliable, behavior-oriented automated tests
+  using the Arrange, Act, Assert (AAA) pattern. Use when creating or changing
+  unit, integration, or regression tests; organizing confusing scenarios;
+  improving names, isolation, mocks, fixtures, and assertions; eliminating
+  brittle tests; or assessing test suite quality in any language or framework.
+author:
+  name: Ruhan
+license: MIT
+targets:
+  - agent-skills
+dependencies:
+  apm: []
+  mcp: []
+includes: auto

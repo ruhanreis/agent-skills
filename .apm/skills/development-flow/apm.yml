@@ -1,0 +1,17 @@
+name: development-flow
+version: 1.0.0
+description: >-
+  Enforce this repository's branch, validation, dependency-audit, commit, and
+  push gates. Use whenever Codex creates, modifies, refactors, fixes, or
+  otherwise delivers repository files, including code, tests, documentation,
+  configuration, and skills, or when Codex is asked to commit or push existing
+  changes.
+author:
+  name: Ruhan
+license: MIT
+targets:
+  - agent-skills
+dependencies:
+  apm: []
+  mcp: []
+includes: auto

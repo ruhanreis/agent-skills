@@ -2,16 +2,28 @@
 
 ## Purpose
 
-Maintain a portable APM package containing reusable skills for the development team. Treat `.apm/skills/` as the source of truth for skills and `apm.yml` as the package's primary manifest.
+Maintain a portable APM package containing reusable skills for the development team. Treat `.apm/skills/` as the source of truth for skills and the root `apm.yml` as the manifest of the aggregate package.
 
 ## Structure
 
 - Keep each skill in `.apm/skills/<skill-name>/`.
-- Require a `SKILL.md` file in every skill.
+- Require a `SKILL.md` and an `apm.yml` file in every skill.
+- Treat every `.apm/skills/<skill-name>/` directory as an installable APM package in its own right, not only as a folder inside the aggregate.
 - Use `agents/openai.yaml` for interface metadata.
 - Store detailed documentation in `references/`, deterministic automation in `scripts/`, and files used in generated outputs in `assets/`.
-- Do not edit or commit artifacts from `build/`, `dist/`, or `apm_modules/`.
-- Keep the package version, description, license, and identity consistent between `apm.yml` and `plugin.json`.
+- Do not edit or commit artifacts from `build/`, `dist/`, `apm_modules/`, or `node_modules/`.
+- Keep the package version, description, license, and identity consistent between the root `apm.yml` and `plugin.json`.
+- Add a per-skill `plugin.json` only when that skill is distributed as a plugin of its own.
+
+## Versioning
+
+- Use SemVer for the aggregate package and for each skill independently.
+- Declare a skill's own version in its `apm.yml`; the root manifest versions the aggregate only.
+- Never add `version` to `SKILL.md` frontmatter.
+- Increment a skill's version whenever its behavior, instructions, or distributed resources change.
+- Increment the aggregate version when the distributed structure of the full set changes, and create the matching `v<version>` tag when that snapshot is actually published.
+- Tag a skill release as `<skill-name>-v<version>`, matching the `name` and `version` declared in that skill's `apm.yml`.
+- Reserve `v<version>` tags for releases of the aggregate package.
 
 ## Editing Skills
 
@@ -36,15 +48,17 @@ Maintain a portable APM package containing reusable skills for the development t
 Before delivering changes, run:
 
 ```bash
+npm install
+node scripts/validate-skills.mjs
 apm audit --ci
 apm pack --dry-run --verbose
 ```
 
+`scripts/validate-skills.mjs` checks manifest presence, name agreement between directory, manifest, and frontmatter, SemVer validity, frontmatter shape, YAML and JSON validity, referenced paths, and version agreement between the root `apm.yml` and `plugin.json`. It reports every problem in a single run and exits non-zero on any failure. Treat a failure as a delivery blocker.
+
 Additionally:
 
-- Validate the YAML in `apm.yml`, skill frontmatter, and `agents/openai.yaml`.
-- Validate the JSON in `plugin.json`.
-- Confirm that every path referenced by a `SKILL.md` file exists.
+- Confirm that a skill whose distributed content changed also had its version incremented.
 - When the distribution structure changes, generate a bundle with `apm pack --archive` and install it in a temporary consumer project.
 - If the APM CLI is unavailable, report the pending validation; do not install tools globally unless necessary.
 

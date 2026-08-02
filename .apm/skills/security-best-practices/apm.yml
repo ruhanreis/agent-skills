@@ -1,0 +1,18 @@
+name: security-best-practices
+version: 1.0.0
+description: >-
+  Write, review, and refactor JavaScript or TypeScript for Node.js with secure
+  defaults. Use for security guidance, threat-focused reviews, vulnerability
+  reports, security fixes, or whenever repository instructions require secure
+  coding during ordinary implementation. Apply to Node.js CLIs, libraries,
+  workers, stream processors, and services; adapt controls to the capabilities
+  actually present.
+author:
+  name: Ruhan
+license: Apache-2.0
+targets:
+  - agent-skills
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
