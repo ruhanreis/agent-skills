@@ -1,0 +1,17 @@
+name: write-bem-css
+version: 1.0.0
+description: >-
+  Write, review, and refactor modular CSS using the Block, Element, Modifier
+  (BEM) naming convention. Use when creating or changing CSS, SCSS, Sass, or
+  Less; naming classes in HTML, JSX, TSX, or templates; converting legacy
+  selectors to BEM; reviewing stylesheet architecture; or defining frontend CSS
+  conventions for components, variants, and UI states.
+author:
+  name: Ruhan
+license: MIT
+targets:
+  - agent-skills
+dependencies:
+  apm: []
+  mcp: []
+includes: auto

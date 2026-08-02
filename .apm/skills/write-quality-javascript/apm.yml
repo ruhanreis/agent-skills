@@ -1,0 +1,17 @@
+name: write-quality-javascript
+version: 1.0.0
+description: >-
+  Write, review, refactor, and debug maintainable JavaScript for Node.js,
+  browsers, libraries, services, and tests. Use when creating or changing .js,
+  .mjs, or .cjs files; assessing code quality; reducing complexity; improving
+  error handling, async behavior, modularity, security, performance, or
+  testability; or defining JavaScript coding standards.
+author:
+  name: Ruhan
+license: MIT
+targets:
+  - agent-skills
+dependencies:
+  apm: []
+  mcp: []
+includes: auto

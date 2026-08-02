@@ -1,0 +1,18 @@
+name: automatic-openspec-flow
+version: 1.0.0
+description: >-
+  Drive the OpenSpec spec-driven workflow end to end without stopping between
+  stages, covering change detection, proposal artifacts, delta specs, strict
+  validation, task implementation, verification, and archival. Use whenever a
+  repository contains an `openspec/` directory or the user asks for OpenSpec,
+  spec-driven development, a change proposal, delta specs, `openspec validate`,
+  `openspec archive`, or the `/opsx:` commands.
+author:
+  name: Ruhan
+license: MIT
+targets:
+  - agent-skills
+dependencies:
+  apm: []
+  mcp: []
+includes: auto

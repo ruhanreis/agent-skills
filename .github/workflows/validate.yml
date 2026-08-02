@@ -1,0 +1,33 @@
+name: Validate skills
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # O gate de versões compara cada skill com a sua tag mais recente,
+          # então precisa do histórico e das tags, não do clone raso padrão.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Validar manifestos e skills
+        run: node scripts/validate-skills.mjs
+
+      - name: Conferir incremento de versão desde a última tag
+        run: node scripts/check-skill-versions.mjs
