@@ -107,12 +107,19 @@ Antes de publicar uma alteração:
 ```bash
 npm install
 node scripts/validate-skills.mjs
+node scripts/check-skill-versions.mjs
 ```
 
 `node scripts/validate-skills.mjs` confere os manifestos, o frontmatter, a
 validade SemVer das versões, os caminhos referenciados pelas skills e a ausência
 de manifestos agregadores na raiz. Ele lista todos os problemas em uma única
 execução e sai com código diferente de zero em qualquer falha.
+
+`node scripts/check-skill-versions.mjs` compara cada skill com a sua tag mais
+recente e falha quando há arquivo alterado sem incremento do `version` no
+`apm.yml`. Uma skill ainda sem tag é ignorada.
+
+Os dois rodam em CI a cada pull request, por `.github/workflows/validate.yml`.
 
 `apm audit --ci` e `apm pack` não se aplicam aqui. Ambos operam sobre um
 manifesto de raiz, que não existe.

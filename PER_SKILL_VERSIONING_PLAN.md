@@ -525,15 +525,23 @@ release efetiva do pacote completo deverá criar:
 v0.5.0
 ```
 
-## Entregas posteriores
+## Entregas posteriores — concluídas
 
-Fora do escopo desta migração, na ordem sugerida:
+As três saíram. Nada permanece fora de escopo:
 
-1. Fluxo de CI em `.github/` que execute `node scripts/validate-skills.mjs` em
-   cada pull request.
-2. Gate que compare cada skill modificada com sua tag mais recente e falhe
-   quando houver alteração distribuída sem incremento de versão.
-3. Descontinuação do agregador, descrita a seguir.
+1. ~~Fluxo de CI em `.github/`.~~ Entregue como
+   `.github/workflows/validate.yml`, executando os dois validadores a cada pull
+   request e em cada push para `main`. Usa `fetch-depth: 0`, porque o gate de
+   versões precisa do histórico e das tags.
+2. ~~Gate que compare cada skill modificada com sua tag mais recente.~~
+   Entregue como `scripts/check-skill-versions.mjs`. Para cada skill, localiza a
+   tag `<skill>-v*` mais alta, lista os arquivos alterados desde ela e exige que
+   o `version` do `apm.yml` seja maior. Skill sem tag é ignorada.
+3. ~~Descontinuação do agregador.~~ Executada, conforme registrado adiante.
+
+Este gate é o que dá consequência ao versionamento individual. Sem ele, nada
+impedia alterar uma skill e esquecer o incremento, e a versão declarada deixaria
+de descrever o conteúdo distribuído.
 
 ## Descontinuação do agregador — executada
 
@@ -640,17 +648,18 @@ pacote. Com sete skills, este repositório é um monorepo pequeno pelo critério
 deles. Vale confirmar que as skills mudam em cadências realmente distintas
 antes de assumir o custo do versionamento individual.
 
-## Decisões pendentes
+## Decisões pendentes — resolvidas
 
-Resolver antes da etapa de descontinuação:
+Ambas foram decididas na execução da descontinuação:
 
-- **Uso atual do `plugin.json`:** ele declara o repositório como uma unidade,
-  não é mencionado no `README.md` e o `AGENTS.md` apenas exige sincronia com o
-  `apm.yml` raiz, que deixaria de existir. Definir se ele é removido junto, se
-  vira um `plugin.json` por skill ou se permanece como canal de distribuição
-  independente com versão própria.
-- **Consumidores do pacote completo:** confirmar se algum projeto instala
-  `apm install ruhanreis/agent-skills` e quebraria com a remoção.
+- **Uso atual do `plugin.json`:** removido junto com o `apm.yml` raiz. O
+  repositório deixa de ter qualquer identidade agregada, e o
+  `scripts/validate-skills.mjs` passou a recusar os dois arquivos na raiz para
+  que a decisão não seja desfeita por descuido.
+- **Consumidores do pacote completo:** nenhum projeto ativo instalava
+  `apm install ruhanreis/agent-skills`. A condição foi satisfeita sem
+  necessidade de migrar ninguém e, de todo modo, o comando continua funcionando
+  sem o manifesto raiz.
 
 ## Critérios de aceite
 
@@ -660,21 +669,22 @@ Resolver antes da etapa de descontinuação:
 - Cada skill instalada por subdiretório passa a registrar no lockfile a versão
   declarada, em vez de `version: unknown`.
 - Cada skill pode ser instalada individualmente com a versão fixada por tag.
+- As sete tags `<skill>-v1.0.0` existem e resolvem em um consumidor real,
+  registrando o `resolved_ref` correspondente no lockfile.
 - A instalação funciona em Claude, Copilot e Codex.
-- O pacote completo continua instalável pela referência atual.
-- O manifesto raiz permanece no repositório ao fim da migração.
-- A versão do agregador passa a `0.5.0`, sem tag criada durante a migração,
-  porque o `includes` do APM não permite excluir os manifestos aninhados do
-  bundle e a estrutura distribuída muda de fato.
+- O repositório inteiro continua instalável, como conveniência sem versão.
+- O repositório não possui `apm.yml` nem `plugin.json` na raiz, e o validador
+  recusa a reintrodução de qualquer um dos dois.
 - Os arquivos `SKILL.md` permanecem compatíveis com o formato oficial.
-- O `apm.yml` e o `plugin.json` da raiz permanecem sincronizados.
 - `node scripts/validate-skills.mjs` passa sem erros.
-- Os manifestos e metadados passam nas validações de YAML e JSON.
+- Os manifestos e metadados passam nas validações de YAML.
 - Todos os caminhos referenciados pelas skills existem.
-- Auditoria, empacotamento e instalação temporária passam sem erros.
+- A instalação em consumidor temporário passa sem erros. Auditoria e
+  empacotamento deixaram de se aplicar: ambos operam sobre o manifesto raiz.
 - O `README.md` documenta somente comandos de instalação verificados.
 - Nenhum artefato gerado é incluído no commit.
-- Nenhuma tag ou release é criada sem autorização explícita.
+- Nenhuma tag ou release é criada sem autorização explícita. As sete tags de
+  `1.0.0` foram criadas mediante autorização registrada.
 
 ## Riscos e mitigação
 

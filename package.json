@@ -9,7 +9,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "validate": "node scripts/validate-skills.mjs"
+    "validate": "node scripts/validate-skills.mjs",
+    "check-versions": "node scripts/check-skill-versions.mjs"
   },
   "devDependencies": {
     "yaml": "^2.5.0"

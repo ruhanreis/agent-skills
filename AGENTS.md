@@ -50,9 +50,14 @@ Before delivering changes, run:
 ```bash
 npm install
 node scripts/validate-skills.mjs
+node scripts/check-skill-versions.mjs
 ```
 
 `scripts/validate-skills.mjs` checks manifest presence, name agreement between directory, manifest, and frontmatter, SemVer validity, frontmatter shape, YAML validity, referenced paths, and the absence of aggregate manifests at the root. It reports every problem in a single run and exits non-zero on any failure. Treat a failure as a delivery blocker.
+
+`scripts/check-skill-versions.mjs` compares each skill against its most recent `<skill-name>-v*` tag and fails when files changed without the `apm.yml` version being incremented. It needs full history and tags, so a shallow clone will not do. A skill with no tag yet is skipped.
+
+Both run in CI on every pull request via `.github/workflows/validate.yml`.
 
 `apm audit --ci` and `apm pack` do not apply to this repository. Both operate on a root manifest, which no longer exists; `apm pack` exits with an error and `apm audit --ci` reports a deleted manifest. Do not reintroduce a root `apm.yml` to make them run.
 
