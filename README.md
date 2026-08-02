@@ -1,94 +1,99 @@
 # Agent Skills
 
-Catálogo de skills APM para os fluxos de desenvolvimento do time. Cada skill é
-um pacote independente, com versão e ciclo de release próprios.
+Catalog of APM skills for the team's development workflows. Each skill is a
+standalone package, with its own version and release cycle.
 
-## Skills incluídas
+## Included skills
 
-| Skill | Versão | Uso |
+| Skill | Version | Purpose |
 | --- | --- | --- |
-| `development-flow` | 1.0.0 | Aplicar gates de branch, validação, auditoria, commit e push. |
-| `security-best-practices` | 1.0.0 | Criar e revisar JavaScript ou TypeScript para Node.js com práticas seguras. |
-| `write-quality-javascript` | 1.0.0 | Criar, revisar e refatorar JavaScript claro, seguro e testável. |
-| `write-quality-tests` | 1.0.0 | Criar e revisar testes orientados a comportamento com Arrange, Act e Assert. |
-| `write-bem-css` | 1.0.0 | Criar, revisar e refatorar CSS modular seguindo a convenção BEM. |
-| `write-modern-react` | 1.0.0 | Criar, revisar e refatorar interfaces React modernas, acessíveis e sustentáveis. |
-| `automatic-openspec-flow` | 1.0.0 | Conduzir o ciclo OpenSpec da proposta ao arquivamento sem parar entre as etapas. |
+| `development-flow` | 1.0.0 | Apply branch, validation, audit, commit and push gates. |
+| `security-best-practices` | 1.0.0 | Write and review JavaScript or TypeScript for Node.js with secure practices. |
+| `write-quality-javascript` | 1.0.0 | Write, review and refactor clear, safe and testable JavaScript. |
+| `write-quality-tests` | 1.0.0 | Write and review behavior-driven tests with Arrange, Act and Assert. |
+| `write-bem-css` | 1.0.0 | Write, review and refactor modular CSS following the BEM convention. |
+| `write-modern-react` | 1.0.0 | Write, review and refactor modern, accessible and maintainable React interfaces. |
+| `automatic-openspec-flow` | 1.0.0 | Drive the OpenSpec cycle from proposal to archival without stopping between steps. |
 
-Cada skill possui versão SemVer própria, declarada no `apm.yml` do seu diretório
-e incrementada quando o comportamento, as instruções ou os recursos daquela
-skill mudam. Cada release recebe a tag `<skill>-v<versão>` e uma entrada no
-[`CHANGELOG.md`](CHANGELOG.md), que reúne o histórico das sete skills em uma
-seção por skill.
+Each skill has its own SemVer version, declared in the `apm.yml` of its
+directory and bumped whenever that skill's behavior, instructions or resources
+change. Each release gets a `<skill>-v<version>` tag and an entry in
+[`CHANGELOG.md`](CHANGELOG.md), which gathers the history of all seven skills in
+one section per skill.
 
-Este repositório não distribui um pacote agregador. Não existe `apm.yml` nem
-`plugin.json` na raiz, e nenhuma versão descreve o conjunto. Instalar o
-repositório inteiro continua funcionando, porque o APM descobre as skills sem
-manifesto, mas é conveniência: o que se versiona e se fixa é sempre uma skill.
+This repository does not distribute an aggregate package. There is no `apm.yml`
+nor `plugin.json` at the root, and no version describes the set. Installing the
+whole repository still works, because APM discovers the skills without a
+manifest, but that is a convenience: what gets versioned and pinned is always a
+single skill.
 
-`security-best-practices` é distribuída sob Apache-2.0, conforme o `LICENSE.txt`
-do próprio diretório. As demais seguem a licença MIT do repositório.
+`security-best-practices` is distributed under Apache-2.0, as stated in the
+`LICENSE.txt` in its own directory. The others follow the repository's MIT
+license.
 
-As quatro skills originais foram importadas de
+The four original skills were imported from
 [`ruhanreis/stream-processing`](https://github.com/ruhanreis/stream-processing/tree/main/.agents/skills),
-no commit `6a6638804d938272905c52c0fc82c23defb4765b`.
-As skills `write-bem-css`, `write-modern-react` e `automatic-openspec-flow` foram
-desenvolvidas diretamente neste repositório.
+at commit `6a6638804d938272905c52c0fc82c23defb4765b`.
+The `write-bem-css`, `write-modern-react` and `automatic-openspec-flow` skills
+were developed directly in this repository.
 
-## Instalação
+## Installation
 
-Instale o [APM](https://microsoft.github.io/apm/) e, dentro do projeto consumidor, execute uma das formas abaixo.
+Install [APM](https://microsoft.github.io/apm/) and, inside the consuming
+project, run one of the forms below.
 
-Uma skill, pelo subdiretório correspondente. É a forma recomendada, e a única
-que fixa uma versão:
+A single skill, by its corresponding subdirectory. This is the recommended form,
+and the only one that pins a version:
 
 ```bash
 apm install ruhanreis/agent-skills/.apm/skills/write-quality-javascript
 ```
 
-Uma skill, pela flag `--skill`:
+A single skill, via the `--skill` flag:
 
 ```bash
 apm install ruhanreis/agent-skills --skill write-quality-javascript
 ```
 
-Todas as sete de uma vez, por conveniência:
+All seven at once, for convenience:
 
 ```bash
 apm install ruhanreis/agent-skills
 ```
 
-O APM registra a dependência em `apm.yml`, fixa a resolução em `apm.lock.yaml` e disponibiliza as skills no local reconhecido pelo agente configurado no projeto consumidor.
+APM records the dependency in `apm.yml`, pins the resolution in `apm.lock.yaml`
+and makes the skills available in the location recognized by the agent
+configured in the consuming project.
 
-### Escolhendo o harness
+### Choosing the harness
 
-Sem `--target`, o APM depende de detecção automática e procura por `.claude/` ou
-`CLAUDE.md`, `.github/copilot-instructions.md` e `.codex/`. Em um projeto sem
-nenhum desses sinais ele encerra com código 2 sem instalar nada. Nesse caso,
-declare os alvos explicitamente:
+Without `--target`, APM relies on automatic detection and looks for `.claude/` or
+`CLAUDE.md`, `.github/copilot-instructions.md` and `.codex/`. In a project
+without any of those signals it exits with code 2 without installing anything.
+In that case, declare the targets explicitly:
 
 ```bash
 apm install ruhanreis/agent-skills --target claude,copilot,codex
 ```
 
-| Target | Local de instalação |
+| Target | Install location |
 | --- | --- |
 | `claude` | `.claude/skills/<skill>/` |
 | `copilot` | `.agents/skills/<skill>/` |
 | `codex` | `.agents/skills/<skill>/` |
 
-Copilot e Codex compartilham o mesmo diretório convergido e não geram duplicação.
+Copilot and Codex share the same converged directory and produce no duplication.
 
-### Fixando uma versão
+### Pinning a version
 
-Cada release de skill recebe uma tag `<skill>-v<versão>`. Fixe-a no fragmento
-para travar a resolução:
+Each skill release gets a `<skill>-v<version>` tag. Pin it in the fragment to
+lock the resolution:
 
 ```bash
 apm install ruhanreis/agent-skills/.apm/skills/write-quality-javascript#write-quality-javascript-v1.0.0
 ```
 
-O lockfile do consumidor passa a registrar a versão declarada:
+The consumer's lockfile then records the declared version:
 
 ```yaml
 name: write-quality-javascript
@@ -96,18 +101,20 @@ version: 1.0.0
 package_type: hybrid
 ```
 
-Sem fragmento, o APM resolve o branch padrão e avisa que a dependência está
-solta. Não existem tags `v<versão>` neste repositório: elas identificariam um
-pacote agregador, que não é distribuído.
+Without a fragment, APM resolves the default branch and warns that the
+dependency is loose. There are no `v<version>` tags in this repository: they
+would identify an aggregate package, which is not distributed.
 
-## Desenvolvimento
+## Development
 
-As fontes ficam em `.apm/skills/<nome-da-skill>/`. Cada skill contém um `SKILL.md` e um `apm.yml`, e pode incluir `agents/`, `references/`, `scripts/` ou `assets/` quando necessários.
+The sources live in `.apm/skills/<skill-name>/`. Each skill contains a `SKILL.md`
+and an `apm.yml`, and may include `agents/`, `references/`, `scripts/` or
+`assets/` when needed.
 
-O fluxo de contribuição — branch, versionamento, changelog, validação e release
-— está em [`CONTRIBUTING.md`](CONTRIBUTING.md).
+The contribution flow — branch, versioning, changelog, validation and release —
+is described in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-Antes de publicar uma alteração:
+Before publishing a change:
 
 ```bash
 npm install
@@ -115,29 +122,28 @@ node scripts/validate-skills.mjs
 node scripts/check-skill-versions.mjs
 ```
 
-`node scripts/validate-skills.mjs` confere os manifestos, o frontmatter, a
-validade SemVer das versões, os caminhos referenciados pelas skills, o acordo
-entre a entrada mais recente de cada skill no `CHANGELOG.md` e a versão do seu
-`apm.yml`, e a ausência de manifestos agregadores na raiz. Ele lista todos os
-problemas em uma única execução e sai com código diferente de zero em qualquer
-falha.
+`node scripts/validate-skills.mjs` checks the manifests, the frontmatter, the
+SemVer validity of the versions, the paths referenced by the skills, the
+agreement between each skill's most recent `CHANGELOG.md` entry and the version
+in its `apm.yml`, and the absence of aggregate manifests at the root. It lists
+every problem in a single run and exits with a non-zero code on any failure.
 
-`node scripts/check-skill-versions.mjs` compara cada skill com a sua tag mais
-recente e falha quando há arquivo alterado sem incremento do `version` no
-`apm.yml`. Uma skill ainda sem tag é ignorada.
+`node scripts/check-skill-versions.mjs` compares each skill against its most
+recent tag and fails when a file changed without a bump to `version` in
+`apm.yml`. A skill that has no tag yet is skipped.
 
-Os dois rodam em CI a cada pull request, por `.github/workflows/validate.yml`.
+Both run in CI on every pull request, via `.github/workflows/validate.yml`.
 
-`apm audit --ci` e `apm pack` não se aplicam aqui. Ambos operam sobre um
-manifesto de raiz, que não existe.
+`apm audit --ci` and `apm pack` do not apply here. Both operate on a root
+manifest, which does not exist.
 
-Para publicar uma nova versão de uma skill:
+To publish a new version of a skill:
 
-1. Alterar a skill e classificar a mudança como `major`, `minor` ou `patch`.
-2. Atualizar o `version` no `apm.yml` daquela skill.
-3. Registrar a mudança no `CHANGELOG.md`, como uma entrada
-   `### [<versão>] - <AAAA-MM-DD>` no topo da seção `## <skill>`.
-4. Rodar `node scripts/validate-skills.mjs`.
-5. Instalar o diretório da skill em um projeto consumidor temporário e conferir
-   os arquivos implantados e a versão registrada no lockfile.
-6. Fazer commit, integrar e criar a tag `<skill>-v<versão>`.
+1. Change the skill and classify the change as `major`, `minor` or `patch`.
+2. Update `version` in that skill's `apm.yml`.
+3. Record the change in `CHANGELOG.md`, as a `### [<version>] - <YYYY-MM-DD>`
+   entry at the top of the `## <skill>` section.
+4. Run `node scripts/validate-skills.mjs`.
+5. Install the skill's directory into a temporary consuming project and check the
+   deployed files and the version recorded in the lockfile.
+6. Commit, merge and create the `<skill>-v<version>` tag.
