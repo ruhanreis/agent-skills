@@ -1,6 +1,7 @@
 # Agent Skills
 
-Pacote APM com skills compartilhadas para os fluxos de desenvolvimento do time.
+Catálogo de skills APM para os fluxos de desenvolvimento do time. Cada skill é
+um pacote independente, com versão e ciclo de release próprios.
 
 ## Skills incluídas
 
@@ -16,9 +17,12 @@ Pacote APM com skills compartilhadas para os fluxos de desenvolvimento do time.
 
 Cada skill possui versão SemVer própria, declarada no `apm.yml` do seu diretório
 e incrementada quando o comportamento, as instruções ou os recursos daquela
-skill mudam. O pacote agregador tem uma versão separada, no `apm.yml` da raiz,
-que identifica um snapshot do conjunto completo. As duas usam convenções de tag
-distintas: `<skill>-v<versão>` para uma skill e `v<versão>` para o agregador.
+skill mudam. Cada release recebe a tag `<skill>-v<versão>`.
+
+Este repositório não distribui um pacote agregador. Não existe `apm.yml` nem
+`plugin.json` na raiz, e nenhuma versão descreve o conjunto. Instalar o
+repositório inteiro continua funcionando, porque o APM descobre as skills sem
+manifesto, mas é conveniência: o que se versiona e se fixa é sempre uma skill.
 
 `security-best-practices` é distribuída sob Apache-2.0, conforme o `LICENSE.txt`
 do próprio diretório. As demais seguem a licença MIT do repositório.
@@ -33,22 +37,23 @@ desenvolvidas diretamente neste repositório.
 
 Instale o [APM](https://microsoft.github.io/apm/) e, dentro do projeto consumidor, execute uma das formas abaixo.
 
-Pacote completo, com as sete skills:
-
-```bash
-apm install ruhanreis/agent-skills
-```
-
-Uma skill isolada, pelo subdiretório correspondente:
+Uma skill, pelo subdiretório correspondente. É a forma recomendada, e a única
+que fixa uma versão:
 
 ```bash
 apm install ruhanreis/agent-skills/.apm/skills/write-quality-javascript
 ```
 
-Uma skill isolada, pela flag `--skill`:
+Uma skill, pela flag `--skill`:
 
 ```bash
 apm install ruhanreis/agent-skills --skill write-quality-javascript
+```
+
+Todas as sete de uma vez, por conveniência:
+
+```bash
+apm install ruhanreis/agent-skills
 ```
 
 O APM registra a dependência em `apm.yml`, fixa a resolução em `apm.lock.yaml` e disponibiliza as skills no local reconhecido pelo agente configurado no projeto consumidor.
@@ -74,16 +79,24 @@ Copilot e Codex compartilham o mesmo diretório convergido e não geram duplica�
 
 ### Fixando uma versão
 
-O repositório ainda não possui tags publicadas, então nenhuma referência fixada
-está disponível hoje. Depois que a primeira release for criada, o formato será:
+Cada release de skill recebe uma tag `<skill>-v<versão>`. Fixe-a no fragmento
+para travar a resolução:
 
 ```bash
-# Snapshot do conjunto completo
-apm install ruhanreis/agent-skills#v0.5.0
-
-# Versão específica de uma skill
 apm install ruhanreis/agent-skills/.apm/skills/write-quality-javascript#write-quality-javascript-v1.0.0
 ```
+
+O lockfile do consumidor passa a registrar a versão declarada:
+
+```yaml
+name: write-quality-javascript
+version: 1.0.0
+package_type: hybrid
+```
+
+Sem fragmento, o APM resolve o branch padrão e avisa que a dependência está
+solta. Não existem tags `v<versão>` neste repositório: elas identificariam um
+pacote agregador, que não é distribuído.
 
 ## Desenvolvimento
 
@@ -94,20 +107,21 @@ Antes de publicar uma alteração:
 ```bash
 npm install
 node scripts/validate-skills.mjs
-apm audit --ci
-apm pack --dry-run --verbose
 ```
 
 `node scripts/validate-skills.mjs` confere os manifestos, o frontmatter, a
-validade SemVer das versões, os caminhos referenciados pelas skills e a
-sincronia entre o `apm.yml` da raiz e o `plugin.json`. Ele lista todos os
-problemas em uma única execução e sai com código diferente de zero em qualquer
-falha.
+validade SemVer das versões, os caminhos referenciados pelas skills e a ausência
+de manifestos agregadores na raiz. Ele lista todos os problemas em uma única
+execução e sai com código diferente de zero em qualquer falha.
 
-Para gerar o bundle distribuível:
+`apm audit --ci` e `apm pack` não se aplicam aqui. Ambos operam sobre um
+manifesto de raiz, que não existe.
 
-```bash
-apm pack --archive
-```
+Para publicar uma nova versão de uma skill:
 
-Os artefatos gerados ficam em `build/` e não devem ser versionados.
+1. Alterar a skill e classificar a mudança como `major`, `minor` ou `patch`.
+2. Atualizar o `version` no `apm.yml` daquela skill.
+3. Rodar `node scripts/validate-skills.mjs`.
+4. Instalar o diretório da skill em um projeto consumidor temporário e conferir
+   os arquivos implantados e a versão registrada no lockfile.
+5. Fazer commit, integrar e criar a tag `<skill>-v<versão>`.

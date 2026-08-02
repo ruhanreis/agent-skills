@@ -2,28 +2,28 @@
 
 ## Purpose
 
-Maintain a portable APM package containing reusable skills for the development team. Treat `.apm/skills/` as the source of truth for skills and the root `apm.yml` as the manifest of the aggregate package.
+Maintain a catalog of independently versioned APM skill packages for the development team. Treat `.apm/skills/` as the source of truth, and every `.apm/skills/<skill-name>/` directory as a complete package that stands on its own.
+
+This repository has no aggregate package. There is no root `apm.yml` and no root `plugin.json`, and neither should be reintroduced: a root manifest brings back a version number for the whole set that has to be justified on every change, plus a second tag convention living alongside the per-skill one. Installing the whole repository still works — APM discovers the skills without a manifest — but it is a convenience, not a versioned artifact.
 
 ## Structure
 
 - Keep each skill in `.apm/skills/<skill-name>/`.
 - Require a `SKILL.md` and an `apm.yml` file in every skill.
-- Treat every `.apm/skills/<skill-name>/` directory as an installable APM package in its own right, not only as a folder inside the aggregate.
 - Use `agents/openai.yaml` for interface metadata.
 - Store detailed documentation in `references/`, deterministic automation in `scripts/`, and files used in generated outputs in `assets/`.
 - Do not edit or commit artifacts from `build/`, `dist/`, `apm_modules/`, or `node_modules/`.
-- Keep the package version, description, license, and identity consistent between the root `apm.yml` and `plugin.json`.
+- Do not add an `apm.yml` or a `plugin.json` at the repository root.
 - Add a per-skill `plugin.json` only when that skill is distributed as a plugin of its own.
 
 ## Versioning
 
-- Use SemVer for the aggregate package and for each skill independently.
-- Declare a skill's own version in its `apm.yml`; the root manifest versions the aggregate only.
+- Use SemVer for each skill independently.
+- Declare a skill's version in its own `apm.yml`, the only place a version belongs.
 - Never add `version` to `SKILL.md` frontmatter.
 - Increment a skill's version whenever its behavior, instructions, or distributed resources change.
-- Increment the aggregate version when the distributed structure of the full set changes, and create the matching `v<version>` tag when that snapshot is actually published.
 - Tag a skill release as `<skill-name>-v<version>`, matching the `name` and `version` declared in that skill's `apm.yml`.
-- Reserve `v<version>` tags for releases of the aggregate package.
+- Do not create `v<version>` tags; they denoted releases of the aggregate package, which no longer exists.
 
 ## Editing Skills
 
@@ -50,16 +50,16 @@ Before delivering changes, run:
 ```bash
 npm install
 node scripts/validate-skills.mjs
-apm audit --ci
-apm pack --dry-run --verbose
 ```
 
-`scripts/validate-skills.mjs` checks manifest presence, name agreement between directory, manifest, and frontmatter, SemVer validity, frontmatter shape, YAML and JSON validity, referenced paths, and version agreement between the root `apm.yml` and `plugin.json`. It reports every problem in a single run and exits non-zero on any failure. Treat a failure as a delivery blocker.
+`scripts/validate-skills.mjs` checks manifest presence, name agreement between directory, manifest, and frontmatter, SemVer validity, frontmatter shape, YAML validity, referenced paths, and the absence of aggregate manifests at the root. It reports every problem in a single run and exits non-zero on any failure. Treat a failure as a delivery blocker.
+
+`apm audit --ci` and `apm pack` do not apply to this repository. Both operate on a root manifest, which no longer exists; `apm pack` exits with an error and `apm audit --ci` reports a deleted manifest. Do not reintroduce a root `apm.yml` to make them run.
 
 Additionally:
 
 - Confirm that a skill whose distributed content changed also had its version incremented.
-- When the distribution structure changes, generate a bundle with `apm pack --archive` and install it in a temporary consumer project.
+- When a skill's distributed content changes, install that skill's directory into a temporary consumer project and confirm the deployed files and the version recorded in the lockfile.
 - If the APM CLI is unavailable, report the pending validation; do not install tools globally unless necessary.
 
 ## Review and Delivery

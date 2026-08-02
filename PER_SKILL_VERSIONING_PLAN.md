@@ -535,7 +535,49 @@ Fora do escopo desta migração, na ordem sugerida:
    quando houver alteração distribuída sem incremento de versão.
 3. Descontinuação do agregador, descrita a seguir.
 
-## Descontinuação do agregador
+## Descontinuação do agregador — executada
+
+> Executada em 02/08/2026, logo após a migração. As condições foram verificadas
+> e satisfeitas; o resultado está registrado adiante e corrige uma premissa
+> central desta seção.
+
+### Resultado da execução
+
+**A premissa de risco desta seção estava errada.** O texto abaixo afirmava que o
+manifesto raiz era "o único caminho de instalação comprovado" e que removê-lo
+deixaria o repositório sem forma de instalação funcional. Verificado contra uma
+branch real sem `apm.yml` na raiz, as três formas continuam funcionando:
+
+| Comando | Sem manifesto raiz |
+| --- | --- |
+| `.../.apm/skills/<skill>` | funciona, registra `version: 1.0.0` |
+| `ruhanreis/agent-skills` | funciona, integra as sete skills |
+| `ruhanreis/agent-skills --skill <skill>` | funciona |
+
+O APM descobre as skills varrendo o repositório, sem depender de manifesto. A
+remoção nunca colocou a instalação em risco.
+
+O que de fato se perde é o ferramental de publicação do agregador, tudo do lado
+do repositório e nada do lado do consumidor:
+
+- `apm pack` erra com "nothing to pack" e deixa de gerar bundle e `plugin.json`;
+- `apm audit --ci` falha uma checagem, sinalizando manifesto deletado;
+- a regra de sincronia entre `apm.yml` raiz e `plugin.json` perde objeto.
+
+### Decisões tomadas
+
+- **Consumidores:** nenhum projeto ativo instalava o pacote completo, o que
+  satisfez a terceira condição sem necessidade de migração.
+- **Tags:** as sete tags `<skill>-v1.0.0` foram criadas e a instalação fixada
+  por tag prefixada foi validada em consumidor real, satisfazendo a segunda
+  condição e exercitando o único mecanismo do plano que seguia sem verificação.
+- **`plugin.json`:** removido junto com o `apm.yml` raiz, resolvendo a decisão
+  pendente. O repositório deixa de ter qualquer identidade agregada.
+
+O `scripts/validate-skills.mjs` passou a recusar manifestos na raiz, para que a
+remoção não seja desfeita por descuido.
+
+### Registro original
 
 Entrega condicional, posterior e separada da migração.
 

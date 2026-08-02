@@ -49,17 +49,6 @@ function readYamlFile(absolutePath) {
   }
 }
 
-function readJsonFile(absolutePath) {
-  const label = relativeToRoot(absolutePath);
-
-  try {
-    return JSON.parse(readFileSync(absolutePath, 'utf8'));
-  } catch (error) {
-    report(label, `JSON inválido: ${error.message}`);
-    return null;
-  }
-}
-
 function checkSemver(label, version, field) {
   if (typeof version !== 'string') {
     report(label, `${field} ausente ou não textual`);
@@ -195,22 +184,14 @@ function validateSkill(skillName) {
   }
 }
 
-function validateAggregator() {
-  const manifestPath = join(repositoryRoot, 'apm.yml');
-  const pluginPath = join(repositoryRoot, 'plugin.json');
-  const manifest = readYamlFile(manifestPath);
-  const plugin = readJsonFile(pluginPath);
-
-  if (manifest) {
-    checkSemver('apm.yml', manifest.version, 'version');
-  }
-
-  if (plugin) {
-    checkSemver('plugin.json', plugin.version, 'version');
-  }
-
-  if (manifest && plugin && manifest.version !== plugin.version) {
-    report('plugin.json', `version (${plugin.version}) difere da version de apm.yml (${manifest.version})`);
+// O repositório não tem mais manifesto agregador: cada skill é um pacote
+// independente e não existe versão do conjunto para manter em sincronia.
+// Manifestos na raiz voltariam a criar essa obrigação e são recusados aqui.
+function rejectAggregateManifests() {
+  for (const name of ['apm.yml', 'plugin.json']) {
+    if (existsSync(join(repositoryRoot, name))) {
+      report(name, 'manifesto agregador na raiz; a versão pertence ao apm.yml de cada skill');
+    }
   }
 }
 
@@ -231,7 +212,7 @@ for (const skill of skills) {
   validateSkill(skill);
 }
 
-validateAggregator();
+rejectAggregateManifests();
 
 if (problems.length === 0) {
   console.log(`OK: ${skills.length} skills validadas.`);
