@@ -7,6 +7,7 @@ import { parse as parseYaml } from 'yaml';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const skillsRoot = join(repositoryRoot, '.apm', 'skills');
+const changelogPath = join(repositoryRoot, 'CHANGELOG.md');
 
 const SEMVER =
   /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
@@ -137,6 +138,74 @@ function checkReferencedPaths(skillDirectory, label, body) {
   }
 }
 
+// O CHANGELOG.md da raiz mantém uma seção `## <skill>` por skill, com as
+// versões em ordem decrescente. Ele fica fora de .apm/skills/ porque o
+// diretório da skill é a unidade distribuída: um changelog lá dentro seria
+// instalado no projeto consumidor junto com as instruções.
+function readChangelogSections() {
+  if (!existsSync(changelogPath)) {
+    report('CHANGELOG.md', 'ausente; o histórico de todas as skills vive nele');
+    return null;
+  }
+
+  const source = readFileSync(changelogPath, 'utf8');
+  const headings = [...source.matchAll(/^## (.+)$/gm)];
+  const sections = new Map();
+
+  headings.forEach((heading, index) => {
+    const start = heading.index + heading[0].length;
+    const end = index + 1 < headings.length ? headings[index + 1].index : source.length;
+
+    sections.set(heading[1].trim(), source.slice(start, end));
+  });
+
+  return sections;
+}
+
+// Exigir que a entrada mais recente da seção seja a versão declarada no apm.yml
+// cobre os dois esquecimentos simétricos: incrementar sem registrar a mudança e
+// registrar sem incrementar. Comparar com a primeira entrada, em vez de
+// procurar a versão em qualquer ponto da seção, ainda pega a entrada inserida
+// fora de ordem.
+function checkChangelogEntry(skillName, version) {
+  if (changelogSections === null || typeof version !== 'string') {
+    return;
+  }
+
+  const section = changelogSections.get(skillName);
+
+  if (section === undefined) {
+    report('CHANGELOG.md', `sem seção "## ${skillName}"`);
+    return;
+  }
+
+  const latest = /^### \[([^\]]+)\]/m.exec(section)?.[1] ?? null;
+
+  if (latest === null) {
+    report('CHANGELOG.md', `a seção "## ${skillName}" não registra nenhuma versão`);
+    return;
+  }
+
+  if (latest !== version) {
+    report(
+      'CHANGELOG.md',
+      `a entrada mais recente de ${skillName} é ${latest}, mas o apm.yml declara ${version}`,
+    );
+  }
+}
+
+function rejectUnknownChangelogSections(skillNames) {
+  if (changelogSections === null) {
+    return;
+  }
+
+  for (const name of changelogSections.keys()) {
+    if (!skillNames.includes(name)) {
+      report('CHANGELOG.md', `seção "## ${name}" não corresponde a nenhuma skill`);
+    }
+  }
+}
+
 function validateSkill(skillName) {
   const skillDirectory = join(skillsRoot, skillName);
   const manifestPath = join(skillDirectory, 'apm.yml');
@@ -156,6 +225,7 @@ function validateSkill(skillName) {
 
   if (manifest) {
     checkSemver(manifestLabel, manifest.version, 'version');
+    checkChangelogEntry(skillName, manifest.version);
 
     if (manifest.name !== skillName) {
       report(manifestLabel, `name (${manifest.name}) difere do nome do diretório (${skillName})`);
@@ -207,11 +277,13 @@ function listSkillDirectories() {
 }
 
 const skills = listSkillDirectories();
+const changelogSections = readChangelogSections();
 
 for (const skill of skills) {
   validateSkill(skill);
 }
 
+rejectUnknownChangelogSections(skills);
 rejectAggregateManifests();
 
 if (problems.length === 0) {
